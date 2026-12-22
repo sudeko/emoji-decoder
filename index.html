@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- Karakter desteği ve responsive ayarları -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Sayfa başlığı -->
+  <title>Emoji Decoder Oyunu</title>
+
+  <!-- CSS dosyası bağlantısı -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="game-wrapper">
+
+    <!-- Oyun başlığı ve açıklama alanı -->
+    <div class="game-header">
+      <div class="header-icons">🎮 🧩 🎯 ✨</div>
+      <h1 class="game-title">Emoji Decoder</h1>
+      <p class="game-subtitle">Emojileri çöz, puan topla, en yüksek skoru yap!</p>
+    </div>
+
+    <!-- Oyunun nasıl oynanacağını anlatan yardım kutusu -->
+    <div id="helpBox" class="hidden">
+      <h2>Nasıl Oynanır?</h2>
+      <p>1. Önce oyuncu adını gir.</p>
+      <p>2. Bir kategori seç.</p>
+      <p>3. Oyunu başlat.</p>
+      <p>4. Ekrandaki emoji bilmecesini tahmin et.</p>
+      <p>5. Doğru cevap +10 puan, yanlış cevap -5 puandır.</p>
+      <p>6. İpucu kullanılırsa 5 puan düşer.</p>
+      <p>7. Süre bitmeden en yüksek skoru yapmaya çalış.</p>
+      <p>8. Ekrandaki seviye, o an gelen sorunun zorluk derecesini gösterir: Kolay, Orta, Zor.</p>
+    </div>
+
+    <!-- Oyuncu adı, kategori seçimi ve başlatma butonları -->
+    <div class="top-section">
+
+      <label for="playerName">Oyuncu Adı:</label>
+      <input type="text" id="playerName" placeholder="Adını gir">
+
+      <label for="categorySelect">Kategori:</label>
+
+      <select id="categorySelect">
+        <option value="hepsi">Hepsi</option>
+        <option value="yemekler">Yemekler</option>
+        <option value="dizilerfilmler">Diziler / Filmler</option>
+        <option value="nesneler">Nesneler</option>
+        <option value="deyimler">Deyimler / Kalıplaşmış Sözler</option>
+        <option value="sarkilar">Şarkılar / Türküler</option>
+      </select>
+
+      <!-- Oyunu başlatma ve yardım butonları -->
+      <button id="startBtn">Oyunu Başlat</button>
+      <button id="helpBtn">Yardım</button>
+    </div>
+
+    <hr>
+
+    <!-- Oyuncu, skor, süre, seviye ve yüksek skor bilgileri -->
+    <div class="info-area">
+      <p>Oyuncu: <span id="activePlayer">-</span></p>
+      <p>Skor: <span id="score">0</span></p>
+      <p>Süre: <span id="time">90</span></p>
+      <p>Seviye: <span id="level">-</span></p>
+      <p>En Yüksek Skor: <span id="highScore">0</span></p>
+    </div>
+
+    <!-- Süreye bağlı olarak azalan zaman çubuğu -->
+    <div class="time-bar-container">
+      <div id="timeBar"></div>
+    </div>
+
+    <hr>
+
+    <!-- Başlangıç geri sayım ekranı -->
+    <div id="countdownOverlay" class="hidden">
+      <div id="countdownText">3</div>
+    </div>
+
+    <!-- Ana oyun kartı -->
+    <div class="play-card">
+
+      <!-- Konfeti animasyonu için canvas -->
+      <canvas id="confettiCanvas"></canvas>
+
+      <!-- Emoji ve cevap bölümü -->
+      <div class="emoji-section">
+
+        <!-- Emoji sorusunun gösterildiği alan -->
+        <div id="emojiDisplay">🙂❓</div>
+
+        <!-- Kullanıcının cevap yazdığı alan -->
+        <div class="answer-area">
+          <input type="text" id="answerInput" placeholder="Cevabı yaz">
+
+          <!-- Cevap kontrol ve ipucu butonları -->
+          <button id="checkBtn">Kontrol Et</button>
+          <button id="hintBtn">İpucu Al</button>
+        </div>
+
+        <!-- Doğru / yanlış mesajlarının gösterildiği alan -->
+        <p id="message"></p>
+      </div>
+    </div>
+
+    <!-- Oyun bittiğinde gösterilen sonuç ekranı -->
+    <div id="endScreen" class="hidden">
+      <h2>Oyun Bitti!</h2>
+
+      <!-- Oyuncu bilgileri -->
+      <p id="finalPlayer"></p>
+
+      <!-- Final skoru -->
+      <p id="finalScore"></p>
+
+      <!-- Doğru / yanlış / ipucu istatistikleri -->
+      <p id="stats"></p>
+
+      <!-- Son değerlendirme mesajı -->
+      <p id="finalText"></p>
+
+      <!-- Oyunu yeniden başlatma butonu -->
+      <button id="restartBtn">Tekrar Oyna</button>
+    </div>
+
+  </div>
+
+  <!-- JavaScript dosyası bağlantısı -->
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,777 @@
+/* 
+  Sayfanın genel gövde ayarları.
+  Burada yazı tipi, arka plan rengi, emoji desenli arka plan,
+  sayfa boşlukları ve genel metin rengi belirlenir.
+*/
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fff3a6;
+
+  /* Sayfa arka planına tekrar eden küçük emoji deseni ekler. */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ctext x='10' y='40' font-size='20'%3E🎮%3C/text%3E%3Ctext x='60' y='70' font-size='18'%3E🧩%3C/text%3E%3Ctext x='30' y='100' font-size='18'%3E✨%3C/text%3E%3Ctext x='80' y='30' font-size='18'%3E🎯%3C/text%3E%3C/svg%3E");
+
+  background-repeat: repeat;
+  background-size: 120px 120px;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  color: #4b3f57;
+}
+
+/* 
+  Sayfanın üstüne yumuşak renk geçişleri veren dekoratif katman.
+  pointer-events: none olduğu için tıklamaları engellemez.
+*/
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(255, 192, 203, 0.08) 0, transparent 20%),
+    radial-gradient(circle at 85% 15%, rgba(186, 104, 200, 0.06) 0, transparent 22%),
+    radial-gradient(circle at 50% 90%, rgba(100, 181, 246, 0.06) 0, transparent 25%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 
+  Oyundaki bütün ana içeriği ortalayan dış kapsayıcı.
+  max-width ile içerik çok geniş ekranlarda fazla yayılmaz.
+*/
+.game-wrapper {
+  max-width: 980px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+/* 
+  Oyunun başlık kartı.
+  Yarı saydam beyaz arka plan, yuvarlak köşeler ve gölge verir.
+*/
+.game-header {
+  margin: 18px auto 24px auto;
+  padding: 24px 20px;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 34px;
+  box-shadow:
+    0 14px 32px rgba(147, 112, 219, 0.10),
+    inset 0 2px 8px rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(4px);
+  transition: transform 0.2s ease;
+}
+
+/* Başlık kartının üzerine gelince hafif yukarı kalkma efekti verir. */
+.game-header:hover {
+  transform: translateY(-3px);
+}
+
+/* Başlığın üstündeki emoji ikonlarının boyutu ve alt boşluğu. */
+.header-icons {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+/* 
+  Ana oyun başlığı.
+  Gradient renkli yazı efekti için background-clip kullanılır.
+*/
+.game-title {
+  margin: 0;
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #ff6fa5, #8f6bff, #42a5f5, #ff9e80);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 16px rgba(255, 111, 165, 0.10);
+}
+
+/* Başlığın altındaki açıklama yazısı. */
+.game-subtitle {
+  margin-top: 10px;
+  margin-bottom: 0;
+  font-size: 18px;
+  color: #7a6a88;
+  font-weight: 600;
+}
+
+/* 
+  Yardım kutusu.
+  Oyuncuya oyunun nasıl oynanacağını gösteren alan.
+*/
+#helpBox {
+  max-width: 900px;
+  margin: 0 auto 22px auto;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px dashed #f3b6d0;
+  border-radius: 30px;
+  box-shadow:
+    0 14px 30px rgba(255, 182, 193, 0.14),
+    inset 0 2px 8px rgba(255, 255, 255, 0.7);
+  text-align: left;
+  animation: fadeDown 0.35s ease;
+}
+
+/* Yardım kutusundaki başlık. */
+#helpBox h2 {
+  margin-top: 0;
+  color: #d15c92;
+  font-size: 28px;
+}
+
+/* Yardım kutusundaki açıklama paragrafları. */
+#helpBox p {
+  margin: 10px 0;
+  font-size: 18px;
+  color: #5f546a;
+}
+
+/* 
+  JavaScript ile bazı alanları gizlemek için kullanılır.
+  display: none olduğu için eleman ekranda görünmez.
+*/
+.hidden {
+  display: none;
+}
+
+/* Yardım kutusu açılırken aşağı doğru yumuşak görünme animasyonu. */
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 
+  Oyuncu adı, kategori seçimi ve başlat/yardım butonlarının olduğu üst alan.
+*/
+.top-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 26px;
+  padding: 24px 20px;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 30px;
+  box-shadow:
+    0 14px 28px rgba(123, 104, 238, 0.10),
+    inset 0 2px 8px rgba(255, 255, 255, 0.65);
+}
+
+/* Üst bölümdeki etiket yazıları. */
+.top-section label {
+  font-weight: bold;
+  color: #7b5b82;
+}
+
+/* 
+  Input, select ve butonların ortak görünüm ayarları.
+  Aynı tasarım dili için hepsine ortak padding, border-radius ve font verilir.
+*/
+.top-section input,
+.top-section select,
+.top-section button,
+.answer-area input,
+.answer-area button {
+  padding: 14px 18px;
+  font-size: 17px;
+  border-radius: 18px;
+  box-sizing: border-box;
+  border: 2px solid #eadcf7;
+  outline: none;
+}
+
+/* Yazı girilen ve seçim yapılan alanların arka plan/rengi. */
+.top-section input,
+.top-section select,
+.answer-area input {
+  background: rgba(255, 255, 255, 0.95);
+  color: #5c4b66;
+}
+
+/* Input veya select seçildiğinde mor odak efekti verir. */
+.top-section input:focus,
+.top-section select:focus,
+.answer-area input:focus {
+  border-color: #ce93d8;
+  box-shadow: 0 0 0 4px rgba(206, 147, 216, 0.16);
+}
+
+/* 
+  Genel buton tasarımı.
+  Hover efekti, gölge ve geçişler burada ayarlanır.
+*/
+.top-section button,
+.answer-area button,
+#restartBtn {
+  cursor: pointer;
+  border: none;
+  color: white;
+  font-weight: 700;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Butonların üzerine gelince hafif büyüme ve yukarı kalkma efekti. */
+.top-section button:hover,
+.answer-area button:hover,
+#restartBtn:hover {
+  transform: translateY(-2px) scale(1.03);
+  opacity: 0.96;
+}
+
+/* Oyunu başlat butonunun mavi-mor geçişli arka planı. */
+#startBtn {
+  background: linear-gradient(135deg, #64b5f6, #7e57c2);
+}
+
+/* Yardım butonunun pembe geçişli arka planı. */
+#helpBtn {
+  background: linear-gradient(135deg, #f48fb1, #d15c92);
+  color: white;
+  opacity: 1;
+}
+
+/* Cevap kontrol butonunun yeşil geçişli görünümü. */
+#checkBtn {
+  background: linear-gradient(135deg, #81c784, #43a047);
+  color: white;
+  opacity: 1;
+}
+
+/* Kontrol butonu pasif olduğunda daha soluk yeşil görünür. */
+#checkBtn:disabled {
+  background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+  color: white;
+  opacity: 1;
+}
+
+/* İpucu butonunun turuncu geçişli görünümü. */
+#hintBtn {
+  background: linear-gradient(135deg, #ffb74d, #fb8c00);
+  color: white;
+  opacity: 1;
+}
+
+/* İpucu butonu pasif olduğunda daha açık turuncu görünür. */
+#hintBtn:disabled {
+  background: linear-gradient(135deg, #ffe0b2, #ffcc80);
+  color: white;
+  opacity: 1;
+}
+
+/* Oyunu yeniden başlat butonu. */
+#restartBtn {
+  background: linear-gradient(135deg, #81c784, #2e7d32);
+  padding: 12px 22px;
+  font-size: 16px;
+  border-radius: 18px;
+}
+
+/* 
+  Skor ve süre bilgilerinin bulunduğu alan.
+  Flex yapı sayesinde kutular yan yana ve ortalı durur.
+*/
+.info-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+
+/* Skor ve süre kutularının görünümü. */
+.info-area p {
+  margin: 0;
+  min-width: 190px;
+  padding: 18px 20px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 24px;
+  box-shadow:
+    0 10px 22px rgba(255, 183, 197, 0.12),
+    inset 0 2px 6px rgba(255, 255, 255, 0.7);
+  font-size: 23px;
+  font-weight: bold;
+  color: #6a5977;
+}
+
+/* Bölümleri ayırmak için kullanılan renkli çizgi. */
+hr {
+  border: none;
+  height: 3px;
+  max-width: 900px;
+  margin: 20px auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c792ea,
+    #ff9ecb,
+    transparent
+  );
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(123, 91, 130, 0.10);
+}
+
+/* 
+  Oyun başlamadan önce görünen geri sayım katmanı.
+  Bütün ekranı kaplar ve sayıyı ortada gösterir.
+*/
+#countdownOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+}
+
+/* Geri sayım katmanı gizlendiğinde ekranda görünmez. */
+#countdownOverlay.hidden {
+  display: none;
+}
+
+/* Geri sayım sayısının büyük yuvarlak tasarımı. */
+#countdownText {
+  font-size: 120px;
+  font-weight: 900;
+  color: #7e57c2;
+  background: rgba(255, 255, 255, 0.9);
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.15),
+    inset 0 2px 10px rgba(255, 255, 255, 0.8);
+  animation: countdownPop 0.8s ease;
+}
+
+/* Geri sayım sayısının ekrana pop efektiyle gelmesini sağlar. */
+@keyframes countdownPop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 
+  Oyunun ana kartı.
+  Emoji, cevap alanı, mesaj ve confetti canvas bu kart içinde durur.
+*/
+.play-card {
+  position: relative;
+  max-width: 560px;
+  margin: 5px auto 0 auto;
+  padding: 15px 55px;
+  background: rgba(255, 255, 255, 0.90);
+  border-radius: 34px;
+  box-shadow:
+    0 22px 44px rgba(123, 91, 130, 0.18),
+    inset 0 2px 8px rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+/* 
+  Konfeti animasyonu için kullanılan canvas alanı.
+  Kartın içinde durur ve tıklamaları engellemez.
+*/
+#confettiCanvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 60px;
+  margin: 0 auto 6px auto;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* Emoji gösterim bölümünü dikey olarak ortalar. */
+.emoji-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+}
+
+/* 
+  Sorudaki emoji kombinasyonunun gösterildiği kutu.
+  Büyük font boyutu ve yumuşak kart görünümü verir.
+*/
+#emojiDisplay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 90px;
+  min-width: 280px;
+  min-height: 130px;
+  padding: 16px 34px;
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.08),
+    inset 0 2px 8px rgba(255, 255, 255, 0.75);
+  transition: all 0.3s ease;
+  margin: 12px auto 18px auto;
+}
+
+/* Doğru cevap verildiğinde emoji kutusuna yeşil parlama efekti verir. */
+.correct-flash {
+  background: #c8f7c5 !important;
+  border: 3px solid #4caf50 !important;
+  box-shadow:
+    0 0 0 8px rgba(76, 175, 80, 0.25),
+    0 0 30px rgba(76, 175, 80, 0.60),
+    inset 0 2px 8px rgba(255, 255, 255, 0.80) !important;
+  transform: scale(1.08);
+}
+
+/* 
+  Cevap inputu ve kontrol/ipucu butonlarının bulunduğu alan.
+  Elemanları yan yana ve ortalı tutar.
+*/
+.answer-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  margin: 0 auto 12px auto;
+  width: fit-content;
+}
+
+/* Cevap yazılan input alanının genişliği ve gölge ayarı. */
+.answer-area input {
+  width: 280px;
+  min-width: 280px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.06),
+    inset 0 2px 6px rgba(255, 255, 255, 0.7);
+}
+
+/* 
+  Oyuncuya doğru, yanlış, ipucu gibi mesajların gösterildiği alan.
+  min-height sayesinde mesaj yokken de alan sabit kalır.
+*/
+#message {
+  font-size: 26px;
+  font-weight: bold;
+  margin: 4px 0 6px 0;
+  color: #765d88;
+  min-height: 38px;
+  text-align: center;
+}
+
+/* Doğru cevap mesajını yeşil yapar ve pop animasyonu uygular. */
+.correct-message {
+  color: #2e7d32;
+  animation: popMessage 0.35s ease;
+}
+
+/* Mesajın küçükten büyüyerek görünmesini sağlayan animasyon. */
+@keyframes popMessage {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 
+  Oyun bitince görünen sonuç kutusu.
+  Final skor ve özet bilgiler burada gösterilir.
+*/
+#endScreen {
+  max-width: 560px;
+  margin: 24px auto 0 auto;
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 30px;
+  box-shadow:
+    0 14px 28px rgba(255, 105, 180, 0.16),
+    inset 0 2px 8px rgba(255, 255, 255, 0.7);
+  border: 2px solid #f7d3e4;
+}
+
+/* Oyun sonu kutusunun başlığı. */
+#endScreen h2 {
+  margin-top: 0;
+  color: #d94f8a;
+  font-size: 36px;
+}
+
+/* Oyun sonu kutusundaki açıklama yazıları. */
+#endScreen p {
+  font-size: 22px;
+  margin: 12px 0;
+  color: #66556f;
+}
+
+/* 
+  Mobil ve tablet ekranlar için responsive düzenlemeler.
+  768px altındaki ekranlarda alanlar dar ekrana göre yeniden yerleşir.
+*/
+@media (max-width: 768px) {
+  /* Mobilde sayfa kenar boşluğunu azaltır. */
+  body {
+    padding: 12px;
+  }
+
+  /* Ana kapsayıcı mobilde ekranın tamamını kullanır. */
+  .game-wrapper {
+    max-width: 100%;
+  }
+
+  /* Başlık kartı mobilde daha küçük padding alır. */
+  .game-header {
+    padding: 18px 14px;
+  }
+
+  /* Mobilde ikonlar küçültülür. */
+  .header-icons {
+    font-size: 22px;
+  }
+
+  /* Mobilde başlık boyutu küçültülür. */
+  .game-title {
+    font-size: 38px;
+  }
+
+  /* Mobilde alt başlık boyutu küçültülür. */
+  .game-subtitle {
+    font-size: 16px;
+  }
+
+  /* Üst kontrol alanındaki elemanları mobilde alt alta dizer. */
+  .top-section {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 12px;
+  }
+
+  /* Mobilde input, select ve butonlar genişlik olarak uyumlu hale gelir. */
+  .top-section input,
+  .top-section select,
+  .top-section button,
+  .answer-area input,
+  .answer-area button {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  /* Cevap alanı mobilde alt alta dizilir. */
+  .answer-area {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  /* Bilgi kutuları arasındaki boşluk mobilde azaltılır. */
+  .info-area {
+    gap: 12px;
+  }
+
+  /* Skor ve süre kutuları mobilde tam genişliğe yakın görünür. */
+  .info-area p {
+    width: 100%;
+    max-width: 340px;
+    font-size: 20px;
+  }
+
+  /* Oyun kartı mobilde ekrana sığacak şekilde ayarlanır. */
+  .play-card {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px 14px;
+  }
+
+  /* Mobilde konfeti canvas yüksekliği artırılır. */
+  #confettiCanvas {
+    height: 110px;
+  }
+
+  /* Mobilde emoji kutusu küçültülür. */
+  #emojiDisplay {
+    font-size: 50px;
+    min-width: 160px;
+    min-height: 90px;
+    padding: 18px 28px;
+  }
+
+  /* Mobilde mesaj yazısı biraz küçültülür. */
+  #message {
+    font-size: 22px;
+  }
+
+  /* Yardım ve oyun sonu kutuları mobilde tam genişliğe uyarlanır. */
+  #helpBox,
+  #endScreen {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px;
+  }
+
+  /* Mobilde yardım ve oyun sonu açıklama yazıları küçültülür. */
+  #helpBox p,
+  #endScreen p {
+    font-size: 18px;
+  }
+
+  /* Mobilde geri sayım yuvarlağı küçültülür. */
+  #countdownText {
+    font-size: 80px;
+    width: 130px;
+    height: 130px;
+  }
+}
+
+/* 
+  Cevap inputuna sonradan verilen daha küçük genişlik ayarı.
+  Bu kural önceki .answer-area input genişliğini geçersiz kılabilir.
+*/
+.answer-area input {
+  width: 180px;
+  padding: 10px 12px;
+}
+
+/* 
+  Emoji bölümüne minimum yükseklik verir.
+  Böylece içerik değişse bile kartın yapısı çok zıplamaz.
+*/
+.emoji-section {
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Yanlış cevapta input veya ilgili elemana sallanma efekti verir. */
+.wrong-shake {
+  animation: shake 0.35s ease;
+  border-color: #e63946 !important;
+  box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.18) !important;
+}
+
+/* Yanlış cevapta emoji kutusuna kırmızı uyarı/parlama efekti verir. */
+.wrong-flash {
+  background: #ffd6d6 !important;
+  border: 3px solid #e63946 !important;
+  box-shadow:
+    0 0 0 8px rgba(230, 57, 70, 0.20),
+    0 0 30px rgba(230, 57, 70, 0.45),
+    inset 0 2px 8px rgba(255, 255, 255, 0.80) !important;
+  transform: scale(1.04);
+}
+
+/* Yanlış cevap mesajını kırmızı yapar. */
+.wrong-message {
+  color: #e63946 !important;
+}
+
+/* Yanlış cevapta sağa sola sallanma animasyonu. */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+  100% { transform: translateX(0); }
+}
+
+/* Süre azaldığında zaman yazısına kırmızı yanıp sönme efekti verir. */
+.time-warning {
+  color: #e63946 !important;
+  animation: timeBlink 0.6s infinite;
+}
+
+/* Süre uyarı animasyonu: yazı büyüyüp küçülür ve saydamlığı değişir. */
+@keyframes timeBlink {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Skor arttığında skor yazısına pop efekti verir. */
+.score-pop {
+  animation: scorePop 0.35s ease;
+}
+
+/* Skor pop animasyonu: yazı büyür, yeşile döner ve normale döner. */
+@keyframes scorePop {
+  0% {
+    transform: scale(1);
+    color: #6a5977;
+  }
+
+  50% {
+    transform: scale(1.35);
+    color: #43a047;
+  }
+
+  100% {
+    transform: scale(1);
+    color: #6a5977;
+  }
+}
+
+/* 
+  Süre çubuğunun dış kabı.
+  İçindeki timeBar genişliği JavaScript ile azaltılır.
+*/
+.time-bar-container {
+  width: 420px;
+  height: 14px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 10px;
+  margin: 10px auto 20px auto;
+  overflow: hidden;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.15);
+}
+
+/* 
+  Süre çubuğunun dolu kısmı.
+  Oyun süresi azaldıkça width değeri JavaScript ile değişir.
+*/
+#timeBar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #66bb6a, #43a047);
+  transition: width 1s linear, background 0.4s ease;
+}
